@@ -88,3 +88,7 @@ First request a statement preview. The backend only recognises select text-based
 ## Separate frontend integration
 
 Use `EXPO_PUBLIC_API_URL` in the mobile app, pointing to the LAN IP of the machine running this backend (e.g. `http://192.168.x.x:4000/api`) when testing on the same Wi-Fi. On an Android emulator running on another machine, `localhost` refers to the emulator, **not** the backend host. Configure CORS as needed, use HTTPS for externally reachable deployments, and do not embed any MongoDB/JWT/Gemini secrets in the mobile app.
+
+## Deployment
+
+See [DEPLOY_RENDER.md](DEPLOY_RENDER.md) and the repository-root `render.yaml` for Render Blueprint setup.

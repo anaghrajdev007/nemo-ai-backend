@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {monthlySummary,statementPreview} from '../src/finance.js';
+test('monthly summary computes real figures',()=>{const m=monthlySummary([{kind:'income',amount:30000,category:'Salary',date:new Date('2026-12-01')},{kind:'expense',amount:5000,category:'Food',date:new Date('2026-12-02')}],'2026-12');assert.equal(m.net,25000);assert.equal(m.byCategory.Food,5000);assert.equal(m.savingsRate,83.33);});
+test('statement previews only explicit signed entries',()=>{const p=statementPreview('14/12/2026 Grocery - 1,250.00\n15/12/2026 Salary + 30,000.00\nno valid row');assert.equal(p.entries.length,2);assert.equal(p.entries[0].kind,'expense');assert.equal(p.entries[1].amount,30000);});

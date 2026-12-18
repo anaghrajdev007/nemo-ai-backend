@@ -1,0 +1,15 @@
+import mongoose, {Schema} from 'mongoose';
+const opts={timestamps:true};
+const UserSchema=new Schema({name:{type:String,required:true},email:{type:String,required:true,unique:true,lowercase:true,trim:true},passwordHash:{type:String,required:true},currency:{type:String,default:'INR'},profile:{ageRange:String,employment:String,occupation:String,payFrequency:String,financialChallenges:[String],monthlyIncome:Number,monthlyExpenses:Number,currentSavings:Number,totalDebt:Number,financialGoals:[String],notificationPreferences:{budgetAlerts:{type:Boolean,default:true},monthlySummary:{type:Boolean,default:true}},onboardingComplete:{type:Boolean,default:false}}},opts);
+export const User=mongoose.model('User',UserSchema);
+const txSchema=new Schema({userId:{type:Schema.Types.ObjectId,ref:'User',required:true,index:true},kind:{type:String,enum:['income','expense'],required:true},amount:{type:Number,required:true,min:0.01},category:{type:String,required:true},description:{type:String,default:''},date:{type:Date,required:true},source:{type:String,enum:['manual','statement'],default:'manual'},sourceId:String},opts);
+txSchema.index({userId:1,date:-1});
+export const Transaction=mongoose.model('Transaction',txSchema);
+const budgetSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true,index:true},month:{type:String,required:true},category:{type:String,required:true},limit:{type:Number,required:true,min:0}},opts);budgetSchema.index({userId:1,month:1,category:1},{unique:true});
+export const Budget=mongoose.model('Budget',budgetSchema);
+const goalSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true,index:true},name:{type:String,required:true},target:{type:Number,required:true,min:0.01},saved:{type:Number,default:0,min:0},targetDate:Date},opts);
+export const Goal=mongoose.model('Goal',goalSchema);
+const chatSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true,index:true},title:{type:String,default:'New conversation'},messages:[{role:{type:String,enum:['user','assistant']},content:String,createdAt:{type:Date,default:Date.now}}]},opts);
+export const Chat=mongoose.model('Chat',chatSchema);
+const notificationSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true,index:true},title:String,message:String,read:{type:Boolean,default:false}},opts);
+export const Notification=mongoose.model('Notification',notificationSchema);
